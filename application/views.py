@@ -3,9 +3,23 @@ from .models import Job
 from .forms import JobForm
 
 def job_list(request):
-    jobs=Job.objects.all().order_by('-applied_date')
-    return render(request, 'application/job_list.html', {'jobs': jobs})
+    jobs = Job.objects.all().order_by('-applied_date')
 
+    query = request.GET.get('q', '')
+    status = request.GET.get('status', '')
+
+    if query:
+        jobs = jobs.filter(company__icontains=query) | jobs.filter(role__icontains=query)
+    if status:
+        jobs = jobs.filter(status=status)
+
+    context = {
+        'jobs': jobs,
+        'query': query,
+        'status': status,
+        'status_choices': Job.STATUS_CHOICES,
+    }
+    return render(request, 'application/job_list.html', context)
 
 def add_job(request):
     if request.method == 'POST':
