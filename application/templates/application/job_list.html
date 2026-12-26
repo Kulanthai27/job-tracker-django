@@ -8,7 +8,57 @@
 </head>
 <body class="bg-light">
     <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span>Hi, {{ user.username }}</span>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+            </form>
+        </div>
         <h1 class="mb-4">My Job Applications</h1>
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md">
+                <div class="card text-center border-dark">
+                    <div class="card-body">
+                        <h3 class="mb-0">{{ counts.total }}</h3>
+                        <small class="text-muted">Total</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md">
+                <div class="card text-center border-primary">
+                    <div class="card-body">
+                        <h3 class="mb-0 text-primary">{{ counts.applied }}</h3>
+                        <small class="text-muted">Applied</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md">
+                <div class="card text-center border-warning">
+                    <div class="card-body">
+                        <h3 class="mb-0 text-warning">{{ counts.interview }}</h3>
+                        <small class="text-muted">Interview</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md">
+                <div class="card text-center border-success">
+                    <div class="card-body">
+                        <h3 class="mb-0 text-success">{{ counts.offer }}</h3>
+                        <small class="text-muted">Offer</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md">
+                <div class="card text-center border-danger">
+                    <div class="card-body">
+                        <h3 class="mb-0 text-danger">{{ counts.rejected }}</h3>
+                        <small class="text-muted">Rejected</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
         <a href="{% url 'add_job'%}" class="btn btn-primary mb-3">+Add Job</a>
 
     <form method="get" class="row g-2 mb-3">
